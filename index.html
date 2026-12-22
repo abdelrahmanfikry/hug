@@ -2,366 +2,73 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>eman basha </title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #fdc4d0;
-            text-align: center;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            color: #6d3b8e;
-            overflow-x: hidden;
-        }
-        
-        .scene {
-            position: relative;
-            width: 350px;
-            height: 300px;
-            margin-bottom: 30px;
-        }
-        
-        .teddy {
-            position: absolute;
-            width: 160px;
-            height: 190px;
-            background-color: #d79b63;
-            border-radius: 80px 80px 70px 70px;
-            left: 30px;
-            top: 50px;
-            z-index: 2;
-            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1);
-            animation: float 3s ease-in-out infinite;
-        }
-        
-        .teddy-face {
-            position: absolute;
-            width: 100px;
-            height: 90px;
-            top: 20px;
-            left: 30px;
-        }
-        
-        .ear {
-            position: absolute;
-            width: 40px;
-            height: 40px;
-            background-color: #b57a42;
-            border-radius: 50%;
-            top: -5px;
-            z-index: 1;
-            box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1);
-        }
-        
-        .ear.left {
-            left: 15px;
-            transform: rotate(-15deg);
-        }
-        
-        .ear.right {
-            left: 105px;
-            transform: rotate(15deg);
-        }
-        
-        .eye {
-            position: absolute;
-            width: 15px;
-            height: 20px;
-            background-color: #3a2c1a;
-            border-radius: 50%;
-            top: 25px;
-        }
-        
-        .eye.left {
-            left: 25px;
-        }
-        
-        .eye.right {
-            left: 60px;
-        }
-        
-        .blush {
-            position: absolute;
-            width: 20px;
-            height: 10px;
-            background-color: #f8a5b4;
-            border-radius: 50%;
-            opacity: 0.6;
-            top: 50px;
-        }
-        
-        .blush.left {
-            left: 15px;
-        }
-        
-        .blush.right {
-            left: 65px;
-        }
-        
-        .mouth {
-            position: absolute;
-            width: 30px;
-            height: 15px;
-            border-bottom: 3px solid #3a2c1a;
-            border-radius: 0 0 20px 20px;
-            top: 45px;
-            left: 35px;
-        }
-        
-        .arm {
-            position: absolute;
-            width: 50px;
-            height: 90px;
-            background-color: #b57a42;
-            border-radius: 25px;
-            top: 60px;
-            z-index: 3;
-            box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1);
-        }
-        
-        .arm.left {
-            left: -15px;
-            transform: rotate(30deg);
-            animation: hug-left 2s ease-in-out infinite;
-        }
-        
-        .arm.right {
-            left: 125px;
-            transform: rotate(-30deg);
-            animation: hug-right 2s ease-in-out infinite;
-        }
-        
-        .girl {
-            position: absolute;
-            width: 130px;
-            height: 170px;
-            background-color: #ffb6c1;
-            border-radius: 65px 65px 55px 55px;
-            left: 160px;
-            top: 55px;
-            z-index: 2;
-            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1);
-            animation: float 3s ease-in-out infinite 0.5s;
-        }
-        
-        .girl-face {
-            position: absolute;
-            width: 90px;
-            height: 80px;
-            top: 25px;
-            left: 20px;
-        }
-        
-        .hair {
-            position: absolute;
-            width: 100px;
-            height: 50px;
-            background-color: #5d4037;
-            border-radius: 50px 50px 0 0;
-            top: -30px;
-            left: 15px;
-            box-shadow: inset -5px -5px 10px rgba(0,0,0,0.2);
-        }
-        
-        .ribbon {
-            position: absolute;
-            width: 40px;
-            height: 15px;
-            background-color: #e91e63;
-            border-radius: 5px;
-            top: 10px;
-            left: 45px;
-            z-index: 3;
-        }
-        
-        .heart {
-            position: absolute;
-            width: 50px;
-            height: 50px;
-            background-color: #ff4d6d;
-            transform: rotate(-45deg);
-            top: 100px;
-            left: 155px;
-            z-index: 4;
-            animation: heartbeat 1.5s infinite, float-heart 4s ease-in-out infinite;
-            opacity: 0.9;
-            box-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
-        }
-        
-        .heart:before, .heart:after {
-            content: '';
-            position: absolute;
-            width: 50px;
-            height: 50px;
-            background-color: #ff4d6d;
-            border-radius: 50%;
-        }
-        
-        .heart:before {
-            top: -25px;
-            left: 0;
-        }
-        
-        .heart:after {
-            top: 0;
-            left: 25px;
-        }
-        
-        .message-box {
-            background-color: white;
-            padding: 25px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            max-width: 80%;
-            margin: 20px auto;
-            position: relative;
-            overflow: hidden;
-            border: 2px solid #ffcdd2;
-            display: none; /* مخفي في البداية */
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.5s ease;
-        }
-        
-        .message-box.show {
-            display: block;
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        .message-box:before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 5px;
-            background: linear-gradient(90deg, #ff4d6d, #ff8fab, #ffb3c6, #ffccd5);
-        }
-        
-        h1 {
-            color: #d23369;
-            margin-bottom: 15px;
-            font-size: 28px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
-        }
-        
-        p {
-            font-size: 18px;
-            line-height: 1.8;
-            margin: 15px 0;
-            color: #5d3a9e;
-        }
-        
-        #dynamic-message {
-            min-height: 60px;
-            font-weight: bold;
-            color: #e91e63;
-            font-size: 20px;
-        }
-        
-        .get-well-btn {
-            background: linear-gradient(45deg, #ff4d6d, #ff8fab);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            font-size: 18px;
-            border-radius: 30px;
-            cursor: pointer;
-            margin-top: 20px;
-            transition: all 0.3s;
-            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .get-well-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
-        }
-        
-        .get-well-btn:active {
-            transform: translateY(1px);
-        }
-        
-        @keyframes heartbeat {
-            0% { transform: rotate(-45deg) scale(1); }
-            25% { transform: rotate(-45deg) scale(1.1); }
-            50% { transform: rotate(-45deg) scale(1); }
-            75% { transform: rotate(-45deg) scale(1.1); }
-            100% { transform: rotate(-45deg) scale(1); }
-        }
-        
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-            100% { transform: translateY(0px); }
-        }
-        
-        @keyframes float-heart {
-            0% { transform: rotate(-45deg) translateY(0px); }
-            50% { transform: rotate(-45deg) translateY(-20px); }
-            100% { transform: rotate(-45deg) translateY(0px); }
-        }
-        
-        @keyframes hug-left {
-            0% { transform: rotate(25deg); }
-            50% { transform: rotate(35deg); }
-            100% { transform: rotate(25deg); }
-        }
-        
-        @keyframes hug-right {
-            0% { transform: rotate(-25deg); }
-            50% { transform: rotate(-35deg); }
-            100% { transform: rotate(-25deg); }
-        }
-    </style>
+    <meta name="description" content="كارت لطيف بحضن دبدوب: شفاء، عيد ميلاد، شكر، مبروك… ظبّطه وابعت لينكه لأي حد.">
+    <meta name="theme-color" content="#fdc4d0">
+    <link rel="preload" href="fonts/baloo-ar.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="card-plus.css">
+    <script>
+        // إعدادات لوحة التحكم — كل الإضافات ليها مفاتيح جوه الصفحة
+        window.KIT_CONFIG = { id: 'hug', name: 'كارت الدبدوب', accent: '#b3264f', fab: false };
+    </script>
+    <script src="app-kit.js"></script>
+    <script>
+        // الوضع الليلي قبل أول رسم علشان مايحصلش وميض
+        (function (t) { document.documentElement.classList.toggle('kit-dark', t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)); })(window.Kit && Kit.get('theme') || 'auto');
+    </script>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
-    <div class="scene">
-        <div class="teddy">
-            <div class="ear left"></div>
-            <div class="ear right"></div>
-            <div class="teddy-face">
-                <div class="eye left"></div>
-                <div class="eye right"></div>
-                <div class="blush left"></div>
-                <div class="blush right"></div>
-                <div class="mouth"></div>
-            </div>
-            <div class="arm left"></div>
-            <div class="arm right"></div>
-        </div>
-        <div class="girl">
-            <div class="hair"></div>
-            <div class="ribbon"></div>
-            <div class="girl-face">
-                <div class="eye left"></div>
-                <div class="eye right"></div>
-                <div class="blush left"></div>
-                <div class="blush right"></div>
-                <div class="mouth"></div>
-            </div>
-        </div>
-        <div class="heart"></div>
-    </div>
-    
-    <button class="get-well-btn" id="wish-btn">اظهر رسالة الشفاء</button>
-    
-    <div class="message-box" id="messageBox">
+    <main class="cloth">
+        <!-- الدبدوب والبنوتة: قماش جوخ متخيّط، من غير صور -->
+        <svg class="scene" id="scene" viewBox="0 0 360 322" role="img" aria-label="دبدوب جوخ فاتح دراعاته لبنوتة صغيرة">
+            <ellipse class="shadow" cx="180" cy="306" rx="112" ry="9"/>
+            <g class="bear">
+                <g class="ears"><circle cx="126" cy="50" r="25"/><circle cx="234" cy="50" r="25"/><circle class="in" cx="126" cy="51" r="13"/><circle class="in" cx="234" cy="51" r="13"/></g>
+                <path class="fur" d="M92 300c-18-62-4-134 60-134h56c64 0 78 72 60 134Z"/>
+                <path class="st" d="M101 291c-9-32-7-83 18-109M259 291c9-32 7-83-18-109"/>
+                <ellipse class="fur head" cx="180" cy="96" rx="74" ry="66"/>
+                <ellipse class="st" cx="180" cy="96" rx="66" ry="58"/>
+                <ellipse class="muzzle" cx="180" cy="114" rx="28" ry="21"/>
+                <g class="eyes open"><circle cx="150" cy="92" r="6"/><circle cx="210" cy="92" r="6"/></g>
+                <path class="eyes shut" d="M142 92q8 8 16 0M202 92q8 8 16 0"/>
+                <path class="nose" d="M171 104h18q-1 10-9 10t-9-10Z"/><path class="line" d="M180 114v6m-9 1q9 8 18 0"/>
+                <ellipse class="cheek" cx="130" cy="112" rx="10" ry="6"/><ellipse class="cheek" cx="230" cy="112" rx="10" ry="6"/>
+            </g>
+            <g class="girl">
+                <path class="hair" d="M134 236c-8-50 10-80 46-80s54 30 46 80q-6 9-15 4h-62q-9 5-15-4Z"/>
+                <path class="dress" d="M146 304q-2-54 34-58 36 4 34 58Z"/><path class="st" d="M153 296q0-40 27-44 27 4 27 44"/>
+                <circle class="skin" cx="180" cy="203" r="35"/>
+                <path class="hair" d="M145 200c0-30 18-38 35-38s35 8 35 38c-13-3-22-11-27-21-7 11-24 19-43 21Z"/>
+                <g class="eyes open"><circle cx="167" cy="208" r="3.8"/><circle cx="193" cy="208" r="3.8"/></g>
+                <path class="eyes shut" d="M161 208q6 6 12 0M187 208q6 6 12 0"/>
+                <path class="line" d="M174 219q6 6 12 0"/>
+                <ellipse class="cheek" cx="158" cy="218" rx="6" ry="4"/><ellipse class="cheek" cx="202" cy="218" rx="6" ry="4"/>
+                <path class="bow" d="M206 166l-17-10q-4 10 0 20Zm0 0 17-10q4 10 0 20Z"/><circle class="knot" cx="206" cy="166" r="5"/>
+            </g>
+            <g class="heart"><path d="M180 292c-34-21-31-46-14-46 8 0 12 5 14 10 2-5 6-10 14-10 17 0 20 25-14 46Z"/><path class="st" d="M180 284c-25-16-23-32-13-32 7 0 11 6 13 12 2-6 6-12 13-12 10 0 12 16-13 32Z"/></g>
+            <g class="arm l"><path d="M107 192q-4 50 45 68"/><path class="st" d="M107 192q-4 50 45 68"/></g>
+            <g class="arm r"><path d="M253 192q4 50-45 68"/><path class="st" d="M253 192q4 50-45 68"/></g>
+        </svg>
+
+        <button class="get-well-btn" id="wish-btn" type="button">اظهر رسالة الشفاء</button>
+
+        <div class="message-box" id="messageBox" role="status" aria-live="polite">
         <h1>كل الشفاء لك ♥</h1>
         <p>إليك حضن دافئ من دبدوب صغير،</p>
         <p>ليشعرك بأنك لست وحدك</p>
         <p>(امونة العسولة)</p>
         <p id="dynamic-message">نتمنى لك الشفاء العاجل والصحّة الدائمة.</p>
     </div>
-    
+    </main>
+    <nav class="tools" aria-label="أدوات الكارت">
+        <button type="button" id="cp-share">ابعت الكارت</button>
+        <button type="button" id="cp-edit">اعمل كارت على مزاجك</button>
+    </nav>
+
     <script>
         const messages = [
             "اللهم اشفه شفاءً لا يغادر سقمًا.",
@@ -373,27 +80,7 @@
             "دعواتنا معك في كل لحظة، والشفاء حليفك بإذن الله.",
             "كل نبضة قلب تحمل لك أمنياتنا بالشفاء العاجل."
         ];
-        
-        document.getElementById('wish-btn').addEventListener('click', function() {
-            const messageBox = document.getElementById('messageBox');
-            const dynamicMessage = document.getElementById('dynamic-message');
-            
-            // تغيير الرسالة عشوائياً
-            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-            dynamicMessage.textContent = randomMessage;
-            
-            // إظهار صندوق الرسالة
-            messageBox.classList.add('show');
-            
-            // تغيير الزر بعد النقر
-            this.textContent = 'رسالة جديدة';
-            this.style.background = 'linear-gradient(45deg, #4caf50, #8bc34a)';
-            
-            // إخفاء الرسالة بعد 8 ثواني
-            setTimeout(() => {
-                messageBox.classList.remove('show');
-            }, 8000);
-        });
     </script>
+    <script src="card-plus.js"></script>
 </body>
 </html>

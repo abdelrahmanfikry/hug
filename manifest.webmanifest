@@ -1,0 +1,20 @@
+{
+ "name": "كارت الدبدوب",
+ "short_name": "كارت",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "dir": "rtl",
+ "lang": "ar",
+ "background_color": "#fdc4d0",
+ "theme_color": "#ff4d6d",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any maskable"
+  }
+ ],
+ "description": "كارت لطيف بحضن دبدوب: شفاء، عيد ميلاد، شكر، مبروك… ظبّطه وابعت لينكه لأي حد."
+}

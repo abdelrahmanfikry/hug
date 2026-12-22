@@ -1,0 +1,55 @@
+/* كارت الدبدوب — جوخ وخيط: كل حاجة قصاقيص قماش متخيّطة */
+@font-face{font-family:Baloo;src:url(fonts/baloo-ar.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Baloo;src:url(fonts/baloo-la.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-024F,U+2000-200B,U+2010-206F}
+:root{--felt:#fdc4d0;--bg:var(--felt);--ink:#5b1733;--berry:#b3264f;--berry-d:#8c1a3c;--thread:#fff4ec;--paper:#fffaf5;--fur:#c98a52;--fur-d:#a56a38;--muz:#f0d2ac;--skin:#f6cba9;--hair:#4d2f28;--dress:#fff0f2;--line:#3a2418;--sh:var(--ink)}
+.kit-dark{--bg:color-mix(in srgb,var(--felt) 13%,#22142a);--ink:#ffe3ea;--berry:#d63e6b;--berry-d:#7d1a3a;--paper:#43294a;--sh:#0b0410;--dress:#f1cdd6}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px 14px max(18px,env(safe-area-inset-bottom));font-family:Baloo,"Segoe UI",Tahoma,sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.4px) 0 0/7px 7px,var(--bg);overflow-x:hidden}
+/* قطعة القماش المتخيّطة */
+.cloth{position:relative;width:min(440px,100%);display:flex;flex-direction:column;align-items:center;padding:22px 20px 26px;border-radius:34px;background:color-mix(in srgb,var(--bg) 78%,var(--paper));box-shadow:0 2px 0 color-mix(in srgb,var(--sh) 20%,transparent),0 18px 34px -18px color-mix(in srgb,var(--sh) 55%,transparent)}
+.cloth::before{content:"";position:absolute;inset:9px;border:2.5px dashed color-mix(in srgb,var(--berry) 60%,transparent);border-radius:26px;pointer-events:none}
+.scene{width:min(340px,94%);height:auto;overflow:visible}
+.st{fill:none;stroke:var(--thread);stroke-width:2;stroke-dasharray:6 5;stroke-linecap:round;opacity:.8}
+.shadow{fill:color-mix(in srgb,var(--sh) 22%,transparent)}
+.fur,.ears circle{fill:var(--fur)}.ears .in{fill:var(--muz)}.head{filter:drop-shadow(0 3px 0 rgba(70,35,10,.22))}
+.muzzle{fill:var(--muz)}.nose,.eyes.open{fill:var(--line)}.line,.eyes.shut{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round}
+.cheek{fill:#ef7f8f;opacity:.6}.hair{fill:var(--hair)}.skin{fill:var(--skin)}.dress{fill:var(--dress)}.dress+.st{stroke:var(--berry)}
+.bow{fill:#e0355f}.knot{fill:#a81d43}
+.heart{filter:drop-shadow(0 2px 0 rgba(90,10,35,.3));transform-origin:180px 270px}.heart path:first-child{fill:#e0355f}
+.arm{transition:transform .75s cubic-bezier(.3,1.35,.5,1)}
+.arm path:first-child{fill:none;stroke:var(--fur-d);stroke-width:35;stroke-linecap:round}
+.arm.l{transform-origin:107px 192px;transform:rotate(78deg)}.arm.r{transform-origin:253px 192px;transform:rotate(-78deg)}
+.hugging .arm{transform:none}
+.bear,.girl{transition:transform .75s cubic-bezier(.3,1.3,.5,1)}
+.hugging .bear{transform:translateY(5px)}.hugging .girl{transform:translateY(-3px)}
+.eyes{transition:opacity .2s .25s}.eyes.shut,.hugging .eyes.open{opacity:0}.hugging .eyes.shut{opacity:1}
+@keyframes breathe{50%{transform:translateY(-3px)}}@keyframes beat{0%,60%,100%{transform:none}20%{transform:scale(1.13)}40%{transform:scale(1.02)}}
+.scene:not(.hugging) .bear{animation:breathe 3.6s ease-in-out infinite}.heart{animation:beat 1.7s ease-in-out infinite}
+/* الزرار: زرار قميص */
+button{font:inherit;color:inherit;cursor:pointer}
+.get-well-btn{margin-top:14px;min-height:54px;padding:8px 32px;border:0;border-radius:18px;background:var(--berry);color:#fff;font-size:1.2rem;font-weight:700;box-shadow:inset 0 0 0 4px var(--berry),inset 0 0 0 5.5px color-mix(in srgb,#fff 45%,var(--berry)),0 5px 0 var(--berry-d);transition:transform .12s,box-shadow .12s}
+.kit-dark .get-well-btn{background:#b3264f;box-shadow:inset 0 0 0 4px #b3264f,inset 0 0 0 5.5px #d98aa1,0 5px 0 #64132e}
+.get-well-btn:active{transform:translateY(4px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+/* الرسالة: ورقة طالعة من تحت الحضن */
+.message-box{position:relative;display:none;width:100%;margin-top:22px;padding:30px 22px 22px;background:var(--paper);border-radius:6px 6px 18px 18px;text-align:center;box-shadow:0 1px 0 color-mix(in srgb,var(--sh) 25%,transparent),0 12px 20px -14px color-mix(in srgb,var(--sh) 70%,transparent)}
+.message-box::before{content:"";position:absolute;inset:auto 0 calc(100% - 1px);height:9px;background:radial-gradient(circle at 8px 9px,var(--paper) 7.5px,transparent 8px) 0 0/16px 9px repeat-x}
+.message-box.show{display:block;animation:unfold .6s .35s cubic-bezier(.25,1.1,.4,1) both;transform-origin:top}
+@keyframes unfold{from{opacity:0;transform:perspective(700px) rotateX(-70deg) translateY(-18px)}}
+.message-box.swap #dynamic-message{animation:ink .5s}@keyframes ink{from{opacity:0;transform:translateY(6px)}}
+.message-box h1{margin:0 0 8px;font-size:1.75rem;line-height:1.3;font-weight:800;color:var(--berry)}
+.kit-dark .message-box h1{color:#ff9db8}
+.message-box p{margin:2px 0;font-size:1.1rem;line-height:1.75}
+#dynamic-message{margin-top:12px;padding-top:12px;border-top:2.5px dashed color-mix(in srgb,var(--berry) 45%,transparent);font-size:1.25rem;font-weight:700;overflow-wrap:anywhere}
+#cp-from{margin-top:8px;font-weight:700}
+#cp-close{position:absolute;top:4px;inset-inline-end:4px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:12px;opacity:.75}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}
+.tools button,#cp-make{min-height:44px;padding:6px 10px;border:0;background:none;color:var(--ink);font-weight:600;font-size:1rem;text-decoration:underline;text-decoration-style:dashed;text-underline-offset:6px;text-decoration-thickness:2px;display:inline-flex;align-items:center}
+.cp-hearts{position:absolute;inset:0;pointer-events:none}
+.cp-hearts svg{position:absolute;top:240px;left:50%;fill:#e0355f;opacity:0;animation:rise 2.6s ease-out forwards}
+@keyframes rise{12%{opacity:1}to{opacity:0;transform:translate(var(--x),-270px) rotate(var(--r))}}
+@media (min-width:900px) and (min-height:640px){.cloth{width:480px}.scene{width:380px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+@media print{.tools,.get-well-btn,#cp-close,#kit-host,#cp-make{display:none!important}}
